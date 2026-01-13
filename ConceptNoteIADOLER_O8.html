@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOLE Impact Assessment Capacity Building Initiative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .nav-tabs {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tabs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: #1e3c72;
+            background-color: #f8f9fa;
+        }
+
+        .nav-tab.active {
+            color: #1e3c72;
+            border-bottom-color: #1e3c72;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            color: #2a5298;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card h4 {
+            color: #444;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .card ul, .card ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1e3c72;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .info-box strong {
+            color: #1e3c72;
+        }
+
+        .highlight-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .objective-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #1e3c72;
+        }
+
+        .objective-card h4 {
+            color: #1e3c72;
+            margin-bottom: 0.8rem;
+        }
+
+        .component-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .component-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .module-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 4px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1e3c72;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1e3c72;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #1e3c72;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .partner-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .partner-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .gap-analysis {
+            background: #ffebee;
+            border-left: 4px solid #c62828;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .gap-analysis h4 {
+            color: #c62828;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: #1e3c72;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #1e3c72;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: #e8f4f8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .contact-info strong {
+            color: #1e3c72;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .nav-tab {
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .objectives-grid,
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .status-pilot {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-proposed {
+            background: #e3f2fd;
+            color: #0d47a1;
+        }
+
+        .accordion {
+            margin: 1rem 0;
+        }
+
+        .accordion-item {
+            background: white;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .accordion-header {
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1e3c72;
+            transition: background 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: #f8f9fa;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1rem;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Capacity Building on Impact Assessment and Entrepreneurship Development</h1>
+            <p>DOLE Core Programs: Piloting with the Adjustment Measures Program (AMP)</p>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <div class="nav-tabs-container">
+            <button class="nav-tab active" onclick="switchTab('overview')">Overview</button>
+            <button class="nav-tab" onclick="switchTab('background')">Background</button>
+            <button class="nav-tab" onclick="switchTab('gap-analysis')">Gap Analysis</button>
+            <button class="nav-tab" onclick="switchTab('objectives')">Objectives</button>
+            <button class="nav-tab" onclick="switchTab('components')">Components</button>
+            <button class="nav-tab" onclick="switchTab('outcomes')">Outcomes</button>
+            <button class="nav-tab" onclick="switchTab('partners')">Partners</button>
+            <button class="nav-tab" onclick="switchTab('next-steps')">Next Steps</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="content-section active">
+            <div class="card">
+                <h2>Initiative Overview</h2>
+                <div class="info-box">
+                    <strong>Proponent:</strong> Department of Labor and Employment (DOLE) – Regional Office VIII (Eastern Visayas)<br>
+                    <strong>Proposed Academic Partner:</strong> University of the Philippines Open University (UPOU)<br>
+                    <strong>Status:</strong> <span class="status-badge status-proposed">Proposed Initiative</span>
+                </div>
+
+                <p>This strategic initiative represents a paradigm shift from one-time evaluation studies to sustainable institutional capacity building. Rather than requesting an independent impact assessment, DOLE is investing in developing permanent in-house expertise that will transform how employment and livelihood programs are evaluated across the entire organization.</p>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-number">2</div>
+                        <div class="metric-label">Major Components</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">7+</div>
+                        <div class="metric-label">DOLE Programs Covered</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">3</div>
+                        <div class="metric-label">Training Modules</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">∞</div>
+                        <div class="metric-label">Long-term Impact</div>
+                    </div>
+                </div>
+
+                <h3>Why This Matters</h3>
+                <p>Current monitoring systems track activities and outputs but do not systematically measure actual impacts on beneficiary well-being, employment outcomes, and socio-economic change. This initiative bridges that critical gap by building capacity to conduct rigorous impact assessments in-house.</p>
+
+                <div class="highlight-box">
+                    <h4>Key Innovation</h4>
+                    <p>Instead of a one-time external evaluation, DOLE is building permanent institutional competence that can be applied to all employment and livelihood programs across all regions, ensuring sustainability, cost-efficiency, and continuous evidence-based improvement.</p>
+                </div>
+
+                <h3>Strategic Approach</h3>
+                <p>Using the Adjustment Measures Program (AMP) as a pilot, this initiative will develop standardized, replicable impact assessment frameworks that complement existing monitoring systems and can be adapted for all DOLE core programs including TUPAD, CDSP, PES, and DILEEP.</p>
+            </div>
+        </section>
+
+        <!-- Background Section -->
+        <section id="background" class="content-section">
+            <div class="card">
+                <h2>Background and Rationale</h2>
+                
+                <h3>The DOLE Context</h3>
+                <p>The Department of Labor and Employment (DOLE) continues to implement the <strong>Adjustment Measures Program (AMP)</strong> as a key intervention to assist workers and enterprises affected by economic disruptions, business adjustments, and sectoral transitions. While the program has demonstrated strong reach and relevance, there is a recognized need to systematically assess its actual impacts on workers, enterprises, and local economies.</p>
+
+                <p>Beyond AMP, DOLE implements a suite of core employment and livelihood programs, each requiring systematic impact assessment to strengthen evidence-based programming and accountability:</p>
+
+                <ul>
+                    <li><strong>Career Development Support Program (CDSP)</strong></li>
+                    <li><strong>Tulong Panghanapbuhay sa Ating Disadvantaged/Displaced Workers (TUPAD)</strong></li>
+                    <li><strong>Public Employment Services</strong></li>
+                    <li><strong>DOLE Integrated Livelihood and Emergency Employment Program (DILEEP)</strong></li>
+                </ul>
+
+                <h3>How this Initiative Started</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Initial Concept</h4>
+                        <p>DOLE Regional Office VIII intended to request an independent impact assessment of AMP implementation in the region, with UPOU as a third-party evaluator.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Coordination Meeting - January 9, 2026</h4>
+                        <p>Meeting with Dr. Leo Mendel Rosario, Ph.D, Program Coordinator, Adaptive Research-Innovation Systems and Environments (ARISE) of UPOU revealed that UPOU's institutional thrust prioritizes capacity building of government personnel rather than third-party consultancy.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Strategic Pivot</h4>
+                        <p>UPOU proposed a more sustainable approach: structured training to capacitate DOLE personnel to design and conduct impact assessments themselves, plus entrepreneurship training for AMP entrepreneurs.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Current Status</h4>
+                        <p>Initiative elevated to involve DOLE Central Office (Bureau of Local Employment) and multiple Regional Offices for coherence, scalability, and institutional impact.</p>
+                    </div>
+                </div>
+
+                <h3>Why Capacity Building?</h3>
+                <div class="info-box">
+                    <p>By capacitating program implementors, this initiative goes beyond a one-time assessment and builds <strong>institutional competence in impact assessment</strong> that can be applied not only to AMP but to all DOLE core programs across regions. This creates a standardized, replicable framework that ensures consistency, cost-efficiency, and long-term sustainability.</p>
+                </div>
+
+                <p>This aligns with DOLE's commitment to evidence-based policymaking, continuous program improvement, and results-oriented governance. Moreover, developing in-house capacity reduces dependence on external consultants and creates a permanent institutional resource for program monitoring and evaluation.</p>
+            </div>
+        </section>
+
+        <!-- Gap Analysis Section -->
+        <section id="gap-analysis" class="content-section">
+            <div class="card">
+                <h2>Gap Analysis: Current Monitoring vs. Impact Assessment Needs</h2>
+
+                <h3>Existing Monitoring Instruments</h3>
+                <p>DOLE currently employs several monitoring instruments for AMP and other programs:</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Monitoring Visit Forms</span>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Focus:</strong> Compliance tracking, resource utilization, and activity implementation</p>
+                            <p><strong>Purpose:</strong> Ensure proper execution and documentation of program activities</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Progress Reports</span>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Focus:</strong> Documenting implemented activities, proceedings, and immediate outputs</p>
+                            <p><strong>Purpose:</strong> Track what has been done and delivered</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Semestral Accomplishment Reports</span>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Focus:</strong> Summarizing completed activities, outputs, and operational strategies</p>
+                            <p><strong>Purpose:</strong> Periodic reporting of program accomplishments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-analysis">
+                    <h4>Critical Gap Identified</h4>
+                    <p>While these instruments serve essential process monitoring and compliance documentation functions, they are <strong>not designed to systematically measure impact</strong> — that is, the actual changes in beneficiary well-being, employment outcomes, enterprise performance, and broader socio-economic effects attributable to program intervention.</p>
+                </div>
+
+                <h3>Key Limitations of Existing Monitoring Tools</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Limitation</th>
+                            <th>Description</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Output-oriented</strong></td>
+                            <td>Track activities and deliverables, not meaningful changes in beneficiary outcomes</td>
+                            <td>Cannot determine if programs actually improve lives</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No standardized impact indicators</strong></td>
+                            <td>Lack validated metrics aligned with international best practices</td>
+                            <td>Incomparable results, no benchmarking possible</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Absence of baselines</strong></td>
+                            <td>No baseline data or comparison frameworks</td>
+                            <td>Cannot isolate program effects from external factors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Limited causality</strong></td>
+                            <td>Document what happened, not why it happened</td>
+                            <td>Cannot prove program caused observed changes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Insufficient policy learning</strong></td>
+                            <td>Generate operational insights but limited strategic evidence</td>
+                            <td>Weak basis for program design, targeting, scaling decisions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Non-standardized formats</strong></td>
+                            <td>Different templates across programs</td>
+                            <td>Cross-program learning and comparison difficult</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Need for Technical Impact Assessment Tools</h3>
+                <p>To complement existing monitoring systems, DOLE requires specialized impact assessment instruments that can:</p>
+
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <h4>📊 Measure Real Change</h4>
+                        <p>Track outcome-level and impact-level changes, not just outputs and activities</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🔬 Rigorous Methods</h4>
+                        <p>Employ quasi-experimental designs, difference-in-differences analysis, propensity score matching</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>✅ Validated Indicators</h4>
+                        <p>Use proven metrics for employment, income, entrepreneurship, well-being</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🔄 Enable Comparison</h4>
+                        <p>Compare across regions, program modalities, and beneficiary types</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>💡 Actionable Insights</h4>
+                        <p>Generate evidence-based recommendations for program improvement</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🎯 Accountability</h4>
+                        <p>Support transparency to stakeholders, oversight bodies, and the public</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objectives Section -->
+        <section id="objectives" class="content-section">
+            <div class="card">
+                <h2>Initiative Objectives</h2>
+
+                <div class="info-box">
+                    <strong>General Objective</strong>
+                    <p>To strengthen DOLE's institutional capacity to conduct impact assessments of employment and livelihood programs through a structured and applied capacity-building initiative, with AMP serving as the pilot program for developing replicable assessment frameworks applicable to all DOLE core programs.</p>
+                </div>
+
+                <h3>Specific Objectives</h3>
+                
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <h4>1. Build Assessment Capacity</h4>
+                        <p>Capacitate DOLE program implementors on impact assessment concepts, frameworks, and methodologies applicable across various employment and livelihood interventions.</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <h4>2. Applied Learning with AMP Pilot</h4>
+                        <p>Guide participants in the actual design and conduct of an impact assessment for the DOLE Adjustment Measures Program as a pilot application.</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <h4>3. Develop Standardized Tools</h4>
+                        <p>Create practical, standardized impact assessment tools and templates that complement existing monitoring systems and can be adapted for all DOLE core programs.</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <h4>4. Entrepreneurship Enhancement</h4>
+                        <p>Enhance the entrepreneurial capacity of AMP-supported beneficiaries through a dedicated entrepreneurship training component.</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <h4>5. Harmonized Approach</h4>
+                        <p>Promote a harmonized and strategic approach to impact assessment involving DOLE Central Office and Regional Offices.</p>
+                    </div>
+
+                    <div class="objective-card">
+                        <h4>6. DOLE-wide Framework</h4>
+                        <p>Establish a DOLE-wide impact assessment framework ensuring consistency, comparability, and institutional learning while integrating with existing monitoring systems.</p>
+                    </div>
+                </div>
+
+                <h3>Target DOLE Programs</h3>
+                <p>The developed tools and frameworks will be applicable to:</p>
+                <ul>
+                    <li><strong>Adjustment Measures Program (AMP)</strong> <span class="status-badge status-pilot">Pilot Program</span></li>
+                    <li><strong>Career Development Support Program (CDSP)</strong></li>
+                    <li><strong>Tulong Panghanapbuhay sa Ating Disadvantaged/Displaced Workers (TUPAD)</strong></li>
+                    <li><strong>Public Employment Services</strong></li>
+                    <li><strong>DOLE Integrated Livelihood and Emergency Employment Program (DILEEP)</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Components Section -->
+        <section id="components" class="content-section">
+            <div class="card">
+                <h2>Scope and Key Components</h2>
+                <p>The proposed initiative consists of two major components:</p>
+
+                <div class="component-box">
+                    <h3>Component 1: Capacity Building on Impact Assessment</h3>
+                    <p>For DOLE Program Implementors</p>
+
+                    <div class="module-item">
+                        <h4>Module 1: Foundational Training</h4>
+                        <ul>
+                            <li>Impact assessment concepts, theories of change, and logical frameworks</li>
+                            <li>Distinction between monitoring (outputs/processes) and evaluation (outcomes/impacts)</li>
+                            <li>Selection of appropriate indicators and assessment methodologies</li>
+                            <li>Introduction to quasi-experimental designs and attribution analysis</li>
+                            <li>Data collection, analysis, and interpretation techniques</li>
+                            <li>Ethical considerations and quality assurance in impact assessment</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-item">
+                        <h4>Module 2: Applied Learning with AMP as Pilot</h4>
+                        <ul>
+                            <li>Critical review and gap analysis of existing monitoring instruments</li>
+                            <li>Design and conduct of an actual impact assessment of the Adjustment Measures Program</li>
+                            <li>Development of baseline data protocols and comparison frameworks</li>
+                            <li>Application of training concepts to real program data and contexts</li>
+                            <li>Field implementation and technical mentoring by UPOU experts</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-item">
+                        <h4>Module 3: Tool Development and Institutionalization</h4>
+                        <ul>
+                            <li>Co-creation of standardized impact assessment tools, templates, and guidelines that complement existing monitoring forms</li>
+                            <li>Development of impact indicator banks for employment, livelihood, and enterprise programs</li>
+                            <li>Adaptation framework for application to other DOLE core programs</li>
+                            <li>Development of a DOLE Impact Assessment Manual or toolkit</li>
+                            <li>Integration protocols: linking impact assessment tools with existing monitoring systems</li>
+                            <li>Capacity to train other regions and cascade learning institutionally</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="component-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <h3>Component 2: Entrepreneurship Training</h3>
+                    <p>For AMP-Supported Entrepreneurs</p>
+
+                    <div class="module-item">
+                        <h4>Training Focus Areas</h4>
+                        <ul>
+                            <li>Strengthening business sustainability and resilience</li>
+                            <li>Enhancing productivity and operational efficiency</li>
+                            <li>Building market readiness and competitiveness</li>
+                            <li>Financial management and business planning</li>
+                            <li>Marketing and customer relationship management</li>
+                            <li>Enhancing the effectiveness of AMP support at the enterprise level</li>
+                            <li>Building capacity for long-term entrepreneurial success</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Target Participants</h3>
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <div class="partner-icon">🏛️</div>
+                        <h4>DOLE Central Office</h4>
+                        <p>Representatives from relevant bureaus and services, particularly Bureau of Local Employment (BLE)</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon">🏢</div>
+                        <h4>Regional Offices</h4>
+                        <p>Program implementors initially from Region VIII, with potential expansion to other regions</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon">📊</div>
+                        <h4>M&E Officers</h4>
+                        <p>Monitoring and Evaluation officers from various DOLE offices</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon">👥</div>
+                        <h4>AMP Implementors</h4>
+                        <p>Selected AMP implementors and stakeholders</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-icon">💼</div>
+                        <h4>Entrepreneurs</h4>
+                        <p>AMP-supported entrepreneurs (for entrepreneurship component)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Outcomes Section -->
+        <section id="outcomes" class="content-section">
+            <div class="card">
+                <h2>Expected Outputs and Outcomes</h2>
+
+                <h3>Immediate Outputs</h3>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <h4>✅ Trained Personnel</h4>
+                        <p>DOLE personnel capable of designing and conducting rigorous impact assessments</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>📋 Completed Assessment</h4>
+                        <p>Pilot impact assessment of AMP demonstrating measurable changes in beneficiary outcomes</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🛠️ Assessment Toolkit</h4>
+                        <p>Complementary Impact Assessment Toolkit that works alongside existing monitoring forms</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>📊 Indicator Banks</h4>
+                        <p>Validated measurement frameworks for different program types</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>💼 Enhanced Capacity</h4>
+                        <p>Strengthened entrepreneurial capacity among AMP beneficiaries</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>📖 Documentation</h4>
+                        <p>DOLE Impact Assessment Manual and implementation guidelines</p>
+                    </div>
+                </div>
+
+                <h3>Long-term Outcomes</h3>
+                
+                <div class="highlight-box">
+                    <h4>1. Institutionalized Capacity</h4>
+                    <p>Permanent impact assessment capacity across DOLE regional offices, creating a sustainable institutional resource</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>2. Evidence-Based Programming</h4>
+                    <p>Data-driven program refinement and policy development for DOLE core programs based on rigorous impact evidence</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>3. Enhanced Accountability</h4>
+                    <p>Improved transparency and results reporting to stakeholders, oversight bodies, and the public</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>4. Reduced External Dependency</h4>
+                    <p>Decreased reliance on external consultants for program evaluation, resulting in cost savings and faster turnaround</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>5. Optimized Resource Allocation</h4>
+                    <p>Improved program design and resource allocation based on empirical impact evidence</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>6. Harmonized M&E Framework</h4>
+                    <p>Standardized monitoring and evaluation approach across DOLE operations, enabling cross-program learning</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>7. Integrated M&E System</h4>
+                    <p>Seamless system that captures both process (existing forms) and impact (new tools), providing comprehensive program intelligence</p>
+                </div>
+
+                <h3>Strategic Value</h3>
+                <div class="info-box">
+                    <p>This initiative represents a <strong>strategic investment</strong> in DOLE's institutional capacity rather than a one-off evaluation activity. By building in-house expertise and developing replicable tools, DOLE can mainstream impact assessment across all employment and livelihood programs, generate continuous evidence for adaptive management, and establish itself as a model for evidence-based public employment services.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Section -->
+        <section id="partners" class="content-section">
+            <div class="card">
+                <h2>Institutional Arrangements and Partners</h2>
+
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <div class="partner-icon">🏛️</div>
+                        <h4>DOLE Central Office / Bureau of Local Employment</h4>
+                        <p><strong>Role:</strong> Policy guidance, strategic direction, alignment with national frameworks, and institutionalization support</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">🏢</div>
+                        <h4>DOLE Regional Offices</h4>
+                        <p><strong>Role:</strong> Implementation, participation, and pilot application of impact assessment</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">🎓</div>
+                        <h4>University of the Philippines Open University (UPOU)</h4>
+                        <p><strong>Role:</strong> Technical partner for training design, facilitation, mentoring, and tool development</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">📍</div>
+                        <h4>DOLE Regional Office VIII</h4>
+                        <p><strong>Role:</strong> Pilot region and coordination focal point for the initiative</p>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <strong>Focal Person (DOLE Region VIII):</strong>
+                    Ms. Karmela G. De La Sierra<br>
+                    Labor and Employment Officer III <br>
+                    MR&DM Student
+                </div>
+
+                <h3>Collaboration Framework</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Partner</th>
+                            <th>Key Contributions</th>
+                            <th>Expected Benefits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>DOLE Central Office</strong></td>
+                            <td>
+                                <ul>
+                                    <li>Policy framework alignment</li>
+                                    <li>National coordination</li>
+                                    <li>Resource mobilization</li>
+                                    <li>Institutionalization support</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>Standardized M&E across regions</li>
+                                    <li>Evidence for policy decisions</li>
+                                    <li>Enhanced program accountability</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>UPOU</strong></td>
+                            <td>
+                                <ul>
+                                    <li>Technical expertise</li>
+                                    <li>Training design & delivery</li>
+                                    <li>Methodological guidance</li>
+                                    <li>Quality assurance</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>Fulfillment of capacity-building mandate</li>
+                                    <li>Research collaboration opportunities</li>
+                                    <li>Social impact contribution</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Regional Offices</strong></td>
+                            <td>
+                                <ul>
+                                    <li>Pilot implementation</li>
+                                    <li>Field data and insights</li>
+                                    <li>Feedback on tools</li>
+                                    <li>Cascade training</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>Enhanced technical capacity</li>
+                                    <li>Better program management</li>
+                                    <li>Improved beneficiary outcomes</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Sustainability Mechanisms</h3>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <h4>📚 Knowledge Management</h4>
+                        <p>Documentation of methodologies, tools, and lessons learned for institutional memory</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>👥 Training of Trainers</h4>
+                        <p>Developing internal trainers who can cascade learning to other regions</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🔄 Continuous Improvement</h4>
+                        <p>Regular review and refinement of tools based on implementation experience</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🏛️ Policy Integration</h4>
+                        <p>Embedding impact assessment requirements in program guidelines and SOPs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Steps Section -->
+        <section id="next-steps" class="content-section">
+            <div class="card">
+                <h2>Next Steps</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Step 1: Exploratory Meeting</h4>
+                        <p>Conduct an exploratory meeting with DOLE Central Office (BLE), DOLE Regional Office VIII, and UPOU to refine the proposed collaboration framework and secure institutional buy-in.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Step 2: Program Design</h4>
+                        <p>Define the detailed program design, including timelines, budget requirements, resource allocation, and implementation milestones.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Step 3: Monitoring System Review</h4>
+                        <p>Review existing monitoring instruments across DOLE programs to identify integration points for impact assessment tools and ensure complementarity.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Step 4: Pilot Planning</h4>
+                        <p>Identify pilot regions, participant selection criteria, and target DOLE programs for eventual tool application beyond AMP.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Step 5: Formalization</h4>
+                        <p>Formalize institutional roles, memorandum of agreement, and implementation arrangements among all partners.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Step 6: Curriculum Development</h4>
+                        <p>Develop detailed curriculum, training modules, assessment toolkit framework, and learning materials.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Step 7: Pilot Launch</h4>
+                        <p>Launch pilot training and AMP impact assessment with selected participants from Region VIII and other partner regions.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Step 8: Documentation and Scaling</h4>
+                        <p>Document lessons learned, refine tools based on pilot experience, and prepare for broader rollout across DOLE operations.</p>
+                    </div>
+                </div>
+
+                <h3>Critical Success Factors</h3>
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <h4>💪 Leadership Commitment</h4>
+                        <p>Strong support from DOLE leadership at both central and regional levels</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🎯 Clear Roles</h4>
+                        <p>Well-defined roles and responsibilities for all institutional partners</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>💰 Adequate Resources</h4>
+                        <p>Sufficient budget and human resources for implementation and sustainability</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🔄 Iterative Approach</h4>
+                        <p>Flexibility to adapt based on pilot learnings and feedback</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>📊 Data Infrastructure</h4>
+                        <p>Systems and protocols for data collection, storage, and analysis</p>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🤝 Stakeholder Engagement</h4>
+                        <p>Active participation from program implementors and beneficiaries</p>
+                    </div>
+                </div>
+
+                <h3>Key Considerations</h3>
+                <div class="info-box">
+                    <p><strong>Integration, Not Replacement:</strong> The new impact assessment tools are designed to complement, not replace, existing monitoring instruments. Current forms will continue to serve their essential process monitoring functions, while new tools will add the critical dimension of impact measurement.</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Scalability:</strong> While AMP serves as the pilot, the frameworks and tools developed must be generic enough to be adapted for all DOLE core programs with minimal customization.</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Sustainability:</strong> Success depends on building permanent institutional capacity, not just conducting a one-time training. This requires ongoing support, practice opportunities, and integration into regular program operations.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="cta-button" onclick="alert('Contact DOLE Regional Office VIII or Ms. Karmela G. De La Sierra at kgdelasierra@up.edu.ph for more information about this initiative.')">Learn More</button>
+                    <button class="cta-button" onclick="alert('For partnership inquiries, please reach out to DOLE Regional Office VIII.')">Partner With Us</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="header-content">
+            <p>&copy; 2026 Department of Labor and Employment - Regional Office VIII</p>
+            <p>Capacity Building Initiative in Partnership with University of the Philippines Open University</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            // Hide all content sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected content section
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+            
+            // Toggle active class
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Add smooth scrolling for any internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize: Make sure first tab is active on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstTab = document.querySelector('.nav-tab');
+            const firstSection = document.querySelector('.content-section');
+            
+            if (firstTab && firstSection) {
+                firstTab.classList.add('active');
+                firstSection.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
